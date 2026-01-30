@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Santiago Castillo | Cantante</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    :root{
+      --rosa: #e1306c;
+      --violeta: #833ab4;
+      --azul: #1877f2;
+      --claro: #ffffff;
+    }
+
+    *{
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body{
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1a1a2e, #05050a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card{
+      width: 600px;                 /* MÁS GRANDE */
+      max-width: 100%;
+      border-radius: 30px;
+      background: linear-gradient(145deg, #0f0f0f, #1b1b1b);
+      box-shadow: 0 50px 90px rgba(0,0,0,0.75);
+      padding: 44px;
+      text-align: center;
+      color: var(--claro);
+      position: relative;
+      transition: transform 0.2s ease;
+      overflow: hidden;
+    }
+
+    /* Brillo */
+    .card::before{
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.18),
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .card:hover::before{
+      opacity: 1;
+    }
+
+    /* LOGO */
+    .logo{
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 28px;
+      border: 4px solid var(--rosa);
+    }
+
+    .logo img{
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    h1{
+      font-size: 34px;
+      margin: 10px 0 8px;
+      font-weight: 600;
+    }
+
+    p{
+      font-size: 18px;
+      opacity: 0.9;
+      margin-bottom: 32px;
+    }
+
+    .redes{
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .redes a{
+      text-decoration: none;
+      padding: 16px 32px;
+      border-radius: 40px;
+      font-size: 17px;
+      font-weight: 500;
+      color: white;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .facebook{
+      background: var(--azul);
+    }
+
+    .instagram{
+      background: linear-gradient(45deg, var(--rosa), var(--violeta));
+    }
+
+    .redes a:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.6);
+    }
+
+    @media (max-width: 600px){
+      .card{
+        padding: 30px;
+      }
+
+      h1{
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+
+    <!-- LOGO REAL (YA NO TEXTO) -->
+    <div class="logo">
+      <img src="https://scontent.fmvd2-1.fna.fbcdn.net/v/t39.30808-1/605167986_122157681326829706_933181147502325530_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=101&ccb=1-7&_nc_sid=1d2534&_nc_ohc=CK_yIgdfkt8Q7kNvwHJpIuH&_nc_oc=AdnFEmnopfOD6rK-opJBvvpW16iaO72xk6FfhmpNHvp230Qd4sUdQWQIb2wJLEcHUuBjeAG9iJVCRKZGI7oiO1z7&_nc_zt=24&_nc_ht=scontent.fmvd2-1.fna&_nc_gid=IQrURypQqII12JjtVy4FLw&oh=00_Afo1N6CJGY33SVpvZkxo-jehOWNcYnvt85BUmTWE_q1kPA&oe=697F8C66" />
+    </div>
+
+    <!-- NOMBRE SIN SÍMBOLOS -->
+    <h1>Santiago Castillo</h1>
+    <p>Cantante · Shows · Eventos</p>
+
+    <div class="redes">
+      <a class="facebook" href="https://www.facebook.com/santiago.castillo.680098/" target="_blank">Facebook</a>
+      <a class="instagram" href="https://www.instagram.com/_santiago_____castillo_/" target="_blank">Instagram</a>
+    </div>
+
+  </div>
+
+  <script>
+    const card = document.getElementById("card");
+
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+
+      const rotateX = -(y - centerY) / 30;
+      const rotateY = (x - centerX) / 30;
+
+      card.style.transform =
+        `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+    });
+  </script>
+
+</body>
+</html>
